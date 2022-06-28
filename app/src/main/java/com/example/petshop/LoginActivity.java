@@ -23,6 +23,7 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
             case R.id.register:
                 Intent intent = new Intent(this, Register.class);
                 startActivity(intent);
+                break;
         }
     }
 
