@@ -14,24 +14,24 @@ import android.view.ViewGroup;
 
 import com.example.petshop.R;
 
-public class MessageFragment extends Fragment {
+public class CategoryFragment extends Fragment {
 
-    private MessageViewModel mViewModel;
+    private CategoryViewModel mViewModel;
 
-    public static MessageFragment newInstance() {
-        return new MessageFragment();
+    public static CategoryFragment newInstance() {
+        return new CategoryFragment();
     }
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
-        return inflater.inflate(R.layout.message_fragment, container, false);
+        return inflater.inflate(R.layout.category_fragment, container, false);
     }
 
     @Override
     public void onActivityCreated(@Nullable Bundle savedInstanceState) {
         super.onActivityCreated(savedInstanceState);
-        mViewModel = ViewModelProviders.of(this).get(MessageViewModel.class);
+        mViewModel = ViewModelProviders.of(this).get(CategoryViewModel.class);
         // TODO: Use the ViewModel
     }
 
