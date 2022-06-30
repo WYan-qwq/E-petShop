@@ -14,9 +14,10 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
+
+import com.example.petshop.utils.BaseUrl;
 import com.example.petshop.utils.Result;
 import com.example.petshop.utils.StringToResult;
-import com.example.petshop.utils.BaseUrl;
 
 import java.io.IOException;
 
@@ -40,11 +41,19 @@ public class LoginActivity extends AppCompatActivity {
         final EditText userName = (EditText)findViewById(R.id.userName);
         final EditText pwd = findViewById(R.id.pwd);
         Button login = (Button)findViewById(R.id.btn_log);
+        TextView register = findViewById(R.id.register);
+
+        register.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(LoginActivity.this, Register.class);
+                startActivity(intent);
+            }
+        });
 
         login.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-
                 String username = userName.getText().toString();
                 String password = pwd.getText().toString();
                 FormBody userForm = new FormBody.Builder()

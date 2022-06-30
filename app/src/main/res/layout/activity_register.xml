@@ -25,6 +25,7 @@
             android:textSize="25sp" />
 
         <EditText
+            android:id="@+id/username_register"
             android:layout_width="match_parent"
             android:layout_height="50dp"
             android:layout_marginLeft="10dp"
@@ -51,6 +52,7 @@
             android:textSize="25sp" />
 
         <EditText
+            android:id="@+id/pwd_register"
             android:layout_width="match_parent"
             android:layout_height="50dp"
             android:layout_marginLeft="10dp"
@@ -78,6 +80,7 @@
             android:textSize="25sp" />
 
         <EditText
+            android:id="@+id/pwd_again"
             android:layout_width="match_parent"
             android:layout_height="50dp"
             android:layout_marginLeft="10dp"
@@ -90,6 +93,7 @@
     </LinearLayout>
 
     <Button
+        android:id="@+id/register"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginLeft="20dp"
@@ -110,6 +114,7 @@
         android:textColor="@color/colorPrimary" />
 
     <RadioButton
+        android:id="@+id/agree"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="left"
