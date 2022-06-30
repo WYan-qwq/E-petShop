@@ -36,7 +36,8 @@ public class LoginActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
 
-        getSupportActionBar().setTitle("登录");
+        TextView tv_title = findViewById(R.id.tv_title);
+        tv_title.setText("注册");
         final EditText userName = (EditText)findViewById(R.id.userName);
         final EditText pwd = findViewById(R.id.pwd);
         Button login = (Button)findViewById(R.id.btn_log);

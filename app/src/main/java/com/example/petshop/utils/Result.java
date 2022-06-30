@@ -12,9 +12,9 @@ import java.io.Serializable;
  */
 public class Result<T> implements Serializable{
 
-	private String statusCode = ResultType.SUCCESS.getCode();
+	private String statusCode = com.example.petshop.utils.ResultType.SUCCESS.getCode();
 
-	private String message = ResultType.SUCCESS.getName();
+	private String message = com.example.petshop.utils.ResultType.SUCCESS.getName();
 
 	private T data = null;
 
@@ -83,9 +83,9 @@ public class Result<T> implements Serializable{
 	public void addError(String message) {
 		this.success = false;
 		this.message = message;
-		this.statusCode = ResultType.INTERNAL_SERVER_ERROR.getCode();
+		this.statusCode = com.example.petshop.utils.ResultType.INTERNAL_SERVER_ERROR.getCode();
 		if(this.message == null || "".equals(this.message)){
-			this.message = ResultType.INTERNAL_SERVER_ERROR.getName();
+			this.message = com.example.petshop.utils.ResultType.INTERNAL_SERVER_ERROR.getName();
 		}
 	}
 
@@ -96,9 +96,9 @@ public class Result<T> implements Serializable{
 	public void success(String message) {
 		this.success = true;
 		this.message = message;
-		this.statusCode = ResultType.SUCCESS.getCode();
+		this.statusCode = com.example.petshop.utils.ResultType.SUCCESS.getCode();
 		if(this.message == null || "".equals(this.message)){
-			this.message = ResultType.SUCCESS.getName();
+			this.message = com.example.petshop.utils.ResultType.SUCCESS.getName();
 		}
 	}
 
@@ -109,9 +109,9 @@ public class Result<T> implements Serializable{
 	public void fail(String message) {
 		this.success = false;
 		this.message = message;
-		this.statusCode = ResultType.FAIL.getCode();
+		this.statusCode = com.example.petshop.utils.ResultType.FAIL.getCode();
 		if(this.message == null || "".equals(this.message)){
-			this.message = ResultType.FAIL.getName();
+			this.message = com.example.petshop.utils.ResultType.FAIL.getName();
 		}
 	}
 
@@ -122,10 +122,10 @@ public class Result<T> implements Serializable{
 	public void unauthorized(String message) {
 		this.success = false;
 		this.message = message;
-		this.statusCode = ResultType.UNAUTHORIZED.getCode();
+		this.statusCode = com.example.petshop.utils.ResultType.UNAUTHORIZED.getCode();
 
 		if(this.message == null || "".equals(this.message)){
-			this.message = ResultType.UNAUTHORIZED.getName();
+			this.message = com.example.petshop.utils.ResultType.UNAUTHORIZED.getName();
 		}
 	}
 
@@ -136,9 +136,9 @@ public class Result<T> implements Serializable{
 	public void notFound(String message) {
 		this.success = false;
 		this.message = message;
-		this.statusCode = ResultType.NOT_FOUND.getCode();
+		this.statusCode = com.example.petshop.utils.ResultType.NOT_FOUND.getCode();
 		if(this.message == null || "".equals(this.message)){
-			this.message = ResultType.NOT_FOUND.getName();
+			this.message = com.example.petshop.utils.ResultType.NOT_FOUND.getName();
 		}
 	}
 
@@ -149,9 +149,9 @@ public class Result<T> implements Serializable{
 	public void againLogin(String message) {
 		this.success = false;
 		this.message = message;
-		this.statusCode = ResultType.AGAIN_LOGIN.getCode();
+		this.statusCode = com.example.petshop.utils.ResultType.AGAIN_LOGIN.getCode();
 		if(this.message == null || "".equals(this.message)){
-			this.message = ResultType.AGAIN_LOGIN.getName();
+			this.message = com.example.petshop.utils.ResultType.AGAIN_LOGIN.getName();
 		}
 	}
 }

@@ -1,4 +1,4 @@
-package com.example.petshop.Utils;
+package com.example.petshop.utils;
 
 import android.content.Context;
 import android.content.SharedPreferences;
