@@ -16,7 +16,7 @@ import android.widget.Toast;
 
 import com.example.petshop.utils.Result;
 import com.example.petshop.utils.StringToResult;
-import com.example.petshop.view.BaseUrl;
+import com.example.petshop.utils.BaseUrl;
 
 import java.io.IOException;
 
@@ -44,6 +44,7 @@ public class LoginActivity extends AppCompatActivity {
         login.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+
                 String username = userName.getText().toString();
                 String password = pwd.getText().toString();
                 FormBody userForm = new FormBody.Builder()

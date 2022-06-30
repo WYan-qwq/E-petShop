@@ -18,4 +18,10 @@
         <item>Stores</item>
         <item>Stores</item>
     </string-array>
+
+    <string-array name="user_options">
+        <item>我的信息</item>
+        <item>我的订单</item>
+        <item>我的地址</item>
+    </string-array>
 </resources>
