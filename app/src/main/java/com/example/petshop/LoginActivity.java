@@ -50,6 +50,15 @@ public class LoginActivity extends AppCompatActivity {
                 startActivity(intent);
             }
         });
+        TextView register1 = findViewById(R.id.QQlogin);
+
+        register1.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(LoginActivity.this, QQloginActivity.class);
+                startActivity(intent);
+            }
+        });
 
         login.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -67,10 +76,11 @@ public class LoginActivity extends AppCompatActivity {
                             .url(baseUrl.getUrl() +"/user/login")
                             .post(userForm)
                             .build();
-                    Log.i("xxx", userForm + "");
+                    //Log.i("xxx", userForm + "");
                     client.newCall(request).enqueue(new Callback() {
                         @Override
                         public void onFailure(Call call, IOException e) {
+                            Log.i("xxx", e+"");
                             handler.sendEmptyMessage(4);
                         }
 

@@ -28,12 +28,13 @@
                     android:src="@drawable/banner"
                     android:scaleType="fitXY"/>
 
-                <com.example.petshop.view.ShopListView
+                <ListView
                     android:id="@+id/lv_shop"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:entries="@array/options"></com.example.petshop.view.ShopListView>
-
+                    android:layout_height="505dp"
+                    android:entries="@array/options">
+                </ListView>
+<!-- android:entries="@array/options"-->
             </LinearLayout>
 
         </ScrollView>
