@@ -5,6 +5,7 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <application
+
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
@@ -34,6 +35,8 @@
         <activity android:name=".OrderActivity" />
         <activity android:name=".MainActivity" />
         <activity android:name=".Register" />
+        <activity android:name=".AdressActivity" />
+        <activity android:name=".AddAdressAcivity" />
         <activity android:name=".LoginActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
