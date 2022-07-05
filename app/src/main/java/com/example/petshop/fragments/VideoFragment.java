@@ -78,11 +78,10 @@ public class VideoFragment extends Fragment {
                 listT = new Gson().fromJson(str_data, new TypeToken<List<Videos>>(){}.getType());
             }
             Videos videos = (Videos) listT.get(0);
-            Log.i("ERRRRRRRR", videos.getvPath());
             videoView.setVideoPath(baseUrl.getUrl() + "/videos/play/" + videos.getvPath());
             videoView.start();
         }catch (Exception e){
-            Log.i("ERRRR", e + "");
+            Log.i("ERR", e + "");
         }
     }
 
@@ -121,7 +120,7 @@ public class VideoFragment extends Fragment {
                         editor.commit();
 
                     }catch (Exception e){
-                        Log.i("ERR1", e + "");
+                        Log.i("ERR", e + "");
                     }
 
                 }
