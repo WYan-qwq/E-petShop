@@ -110,14 +110,14 @@
             android:src="@drawable/cart"></ImageView>
 
         <Button
-            android:id="@+id/button"
+            android:id="@+id/btn_addcart"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="加入购物车" />
 
         <Button
-            android:id="@+id/button2"
+            android:id="@+id/btn_buy"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_weight="1"
