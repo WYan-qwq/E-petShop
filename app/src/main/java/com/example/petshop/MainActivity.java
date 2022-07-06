@@ -22,6 +22,7 @@ import android.widget.ListView;
 import android.widget.SimpleAdapter;
 import android.widget.TextView;
 
+import com.example.petshop.entity.Goods;
 import com.example.petshop.utils.BaseUrl;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.navigation.NavigationView;
@@ -59,10 +60,10 @@ public class MainActivity extends AppCompatActivity {
         AppBarConfiguration configuration =new AppBarConfiguration.Builder(bottomNavigationView.getMenu()).build();
         NavigationUI.setupActionBarWithNavController(this,navController,configuration);
         NavigationUI.setupWithNavController(bottomNavigationView,navController);
-        getJsonData();
-        mContext = this;
+        //getJsonData();
+        //mContext = this;
     }
-    private void getJsonData(){
+    /*private void getJsonData(){
         OkHttpClient mOkHttpClient = new OkHttpClient();
         final Request request = new Request.Builder().url(urlStr).build();
         Call call = mOkHttpClient.newCall(request);
@@ -149,5 +150,5 @@ public class MainActivity extends AppCompatActivity {
 
         private class ViewHolder{
             private TextView mTvName,mTvdescrption;
-        }
+        }*/
     }

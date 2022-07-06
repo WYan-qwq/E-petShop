@@ -1,23 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="horizontal" android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="100dp">
+
+    <ImageView
+        android:id="@+id/iv_banner"
+        android:layout_width="106dp"
+        android:layout_height="100dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/dog" />
+
     <TextView
         android:id="@+id/goodsname"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginLeft="30dp"
-        android:textAlignment="center"
+        android:layout_width="30dp"
+        android:layout_height="match_parent"
         android:layout_weight="1"
         android:text="goodsname"
-        android:textSize="30sp"/>
+        android:textAlignment="center"
+        android:textSize="25sp" />
+
     <TextView
         android:id="@+id/description"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginLeft="30dp"
+        android:layout_height="match_parent"
         android:textAlignment="center"
         android:layout_weight="1"
         android:text="description"
-        android:textSize="30sp"/>
+        android:textSize="20sp"/>
 </LinearLayout>

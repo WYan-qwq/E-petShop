@@ -1,6 +1,16 @@
-package com.example.petshop;
+package com.example.petshop.entity;
 
-public class Goods {
+public class Shops {
+    private  String id;
+
+    public String getId() {
+        return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
     private String goodsname;
 
     private Float price;

@@ -12,7 +12,8 @@
         android:layout_width="80dp"
         android:layout_height="80dp"
         android:layout_alignParentLeft="true"
-        android:scaleType="fitXY"/>
+        android:scaleType="fitXY"
+        android:src="@drawable/dog"/>
     <LinearLayout
         android:id="@+id/ll_info"
         android:layout_width="wrap_content"
@@ -21,13 +22,13 @@
         android:orientation="vertical">
 
         <TextView
-            android:id="@+id/tv_item_name"
+            android:id="@+id/goodsname"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="商品名称"
             android:textSize="14sp" />
         <TextView
-            android:id="@+id/item_description"
+            android:id="@+id/description"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textSize="10sp"
@@ -36,10 +37,11 @@
 
     </LinearLayout>
     <TextView
+        android:id="@+id/amount"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:textSize="10sp"
-        android:text="月销：0"
+        android:text="月销：10"
         android:layout_marginTop="70dp"
         android:gravity="right|bottom"/>
 
