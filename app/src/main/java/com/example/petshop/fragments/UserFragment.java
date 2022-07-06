@@ -2,21 +2,30 @@ package com.example.petshop.fragments;
 
 import androidx.lifecycle.ViewModelProviders;
 
+import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TextView;
 
+import com.example.petshop.AddAdressAcivity;
+import com.example.petshop.AdressActivity;
+import com.example.petshop.MainActivity;
 import com.example.petshop.R;
 
 public class UserFragment extends Fragment {
 
     private UserViewModel mViewModel;
+    private View root;
+    private TextView address;
 
     public static UserFragment newInstance() {
         return new UserFragment();
@@ -25,7 +34,13 @@ public class UserFragment extends Fragment {
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
-        return inflater.inflate(R.layout.user_fragment, container, false);
+        if (root == null) {
+            root = inflater.inflate(R.layout.user_fragment, container, false);
+        }
+
+        address = root.findViewById(R.id.add_adress);
+        return root;
+
     }
 
     @Override
@@ -33,6 +48,21 @@ public class UserFragment extends Fragment {
         super.onActivityCreated(savedInstanceState);
         mViewModel = ViewModelProviders.of(this).get(UserViewModel.class);
         // TODO: Use the ViewModel
-    }
+        address.setOnClickListener(new View.OnClickListener() {
+
+            @Override
+            public void onClick(View view) {
+                try {
+                    Intent intent = new Intent();
+                    intent.setClass(getActivity(), AdressActivity.class);
+                    startActivity(intent);
+                }catch (Exception e){
+                    Log.i("ERRR", e + "");
+                }
+
+            }
+        });
+
+}
 
 }

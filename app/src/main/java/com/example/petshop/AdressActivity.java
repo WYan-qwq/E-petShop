@@ -59,6 +59,12 @@ public class AdressActivity extends AppCompatActivity {
 
     }
 
+    public void add(View view){
+        Intent intent = new Intent();
+        intent.setClass(AdressActivity.this, AddAdressAcivity.class);
+        startActivity(intent);
+    }
+
     private void initList(){
         FormBody pageForm = new FormBody.Builder().build();
         try{

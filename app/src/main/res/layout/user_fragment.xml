@@ -31,11 +31,27 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <ListView
-            android:layout_width="wrap_content"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:entries="@array/user_options" />
+
+        <TextView
+            android:id="@+id/infor"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="我的信息"
+            android:textSize="30sp" />
+
+        <TextView
+            android:id="@+id/bought"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="我的订单"
+            android:textSize="30sp"/>
+
+        <TextView
+            android:id="@+id/add_adress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="我的地址"
+            android:textSize="30sp"/>
 
         <Button
             android:id="@+id/button4"
