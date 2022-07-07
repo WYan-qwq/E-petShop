@@ -20,4 +20,49 @@
         <item>我的订单</item>
         <item>我的地址</item>
     </string-array>
+
+    <string-array name="ary_provinces">
+        <item>福建省</item>
+        <item>安徽省</item>
+        <item>北京</item>
+    </string-array>
+
+    <string-array name="ary_fujian">
+        <item>福州市</item>
+        <item>厦门市</item>
+    </string-array>
+
+    <string-array name="ary_anhui">
+        <item>安庆市</item>
+        <item>豪州市</item>
+    </string-array>
+
+    <string-array name="ary_beijing">
+        <item>北京市</item>
+    </string-array>
+
+    <string-array name="ary_fuzhou">
+        <item>闽侯县</item>
+        <item>鼓楼区</item>
+    </string-array>
+
+    <string-array name="ary_xiamen">
+        <item>集美区</item>
+        <item>思明区</item>
+    </string-array>
+
+    <string-array name="ary_anqing">
+        <item>大观区</item>
+        <item>怀宁县</item>
+    </string-array>
+
+    <string-array name="ary_haozhou">
+        <item>利辛县</item>
+        <item>蒙城县</item>
+    </string-array>
+
+    <string-array name="ary_beijingshi">
+        <item>昌平区</item>
+        <item>朝阳区</item>
+    </string-array>
 </resources>

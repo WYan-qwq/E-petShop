@@ -2,7 +2,9 @@ package com.example.petshop;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Message;
@@ -93,6 +95,18 @@ public class LoginActivity extends AppCompatActivity {
                             result = stringToResult.toResult(str);
 
                             if (result.isSuccess()){
+                                String token = result.getData().toString();
+                                if (token.length() > 12){
+                                    token = token.substring(10, token.length() - 2);
+                                    SharedPreferences sharedPreferences = getSharedPreferences("myConfig", Context.MODE_PRIVATE);
+                                    SharedPreferences.Editor editor = sharedPreferences.edit();//获取编辑器
+                                    editor.putString("token", token);
+                                    editor.commit();//提交修改
+                                }
+                                else {
+                                    handler.sendEmptyMessage(4);
+                                    return;
+                                }
                                 handler.sendEmptyMessage(0);
                                 Intent intent = new Intent(LoginActivity.this, MainActivity.class);
                                 startActivity(intent);

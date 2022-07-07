@@ -3,6 +3,7 @@ package com.example.petshop.fragments;
 import androidx.lifecycle.ViewModelProviders;
 
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 
@@ -18,10 +19,13 @@ import android.util.TimeUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 import android.widget.VideoView;
 
+import com.example.petshop.AddAdressAcivity;
+import com.example.petshop.AdressActivity;
 import com.example.petshop.R;
 import com.example.petshop.VideosActivity;
 import com.example.petshop.entity.Videos;
@@ -29,6 +33,7 @@ import com.example.petshop.utils.BaseUrl;
 import com.example.petshop.utils.CacheUtils;
 import com.example.petshop.utils.Result;
 import com.example.petshop.utils.StringToResult;
+import com.example.petshop.utils.ToastUtil;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
@@ -51,8 +56,13 @@ public class VideoFragment extends Fragment {
     private VideoViewModel mViewModel;
     private View root;
     private VideoView videoView;
+    private TextView vTitle;
+    private TextView vDescribe;
+    private Button vButton;
+    private Button vButton1;
     private BaseUrl baseUrl = new BaseUrl();
     public static final String JSON_VIDEO = "json_video";
+    public static final String COUNT = "count";
 
 
 
@@ -64,6 +74,16 @@ public class VideoFragment extends Fragment {
         }
 
         videoView = root.findViewById(R.id.videoView);
+        vTitle = root.findViewById(R.id.v_title);
+        vDescribe = root.findViewById(R.id.v_describe);
+        vButton = root.findViewById(R.id.v_next);
+        vButton1 = root.findViewById(R.id.v_button1);
+
+        SharedPreferences mSharedPreferences = getContext().getSharedPreferences("mSharedPreferences", 0);
+        SharedPreferences.Editor editor = mSharedPreferences.edit();
+        editor.putInt(COUNT, 0);
+        editor.commit();
+
         return root;
     }
 
@@ -77,20 +97,28 @@ public class VideoFragment extends Fragment {
             if (!TextUtils.isEmpty(str_data)){
                 listT = new Gson().fromJson(str_data, new TypeToken<List<Videos>>(){}.getType());
             }
-            Videos videos = (Videos) listT.get(0);
+            int i = mSharedPreferences.getInt(COUNT, 0);
+            if (i >= listT.size()){
+                Toast.makeText(getActivity(), "最后一个辣", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            if (i < 0){
+                Toast.makeText(getActivity(), "已经是一个辣", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            Videos videos = (Videos) listT.get(i);
             videoView.setVideoPath(baseUrl.getUrl() + "/videos/play/" + videos.getvPath());
             videoView.start();
+            vTitle.setText(videos.getVtitle());
+            vDescribe.setText(videos.getVdescribe());
         }catch (Exception e){
             Log.i("ERR", e + "");
         }
     }
 
-    @Override
-    public void onActivityCreated(@Nullable Bundle savedInstanceState) {
-        super.onActivityCreated(savedInstanceState);
-        mViewModel = ViewModelProviders.of(this).get(VideoViewModel.class);
+    public void getList(){
 
-        // TODO: Use the ViewModel
         FormBody pageForm = new FormBody.Builder().build();
 
         try{
@@ -117,6 +145,7 @@ public class VideoFragment extends Fragment {
                         SharedPreferences mSharedPreferences = getContext().getSharedPreferences("mSharedPreferences", 0);
                         SharedPreferences.Editor editor = mSharedPreferences.edit();
                         editor.putString(JSON_VIDEO, str_data);
+                        editor.putInt(COUNT, 0);
                         editor.commit();
 
                     }catch (Exception e){
@@ -128,6 +157,44 @@ public class VideoFragment extends Fragment {
         }catch (Exception e){
             //Toast.makeText(VideosActivity.this, e+"", Toast.LENGTH_SHORT).show();
         }
+
+    }
+
+    @Override
+    public void onActivityCreated(@Nullable Bundle savedInstanceState) {
+        super.onActivityCreated(savedInstanceState);
+        mViewModel = ViewModelProviders.of(this).get(VideoViewModel.class);
+
+        // TODO: Use the ViewModel
+        getList();
         show();
+        vButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                SharedPreferences mSharedPreferences = getContext().getSharedPreferences("mSharedPreferences", 0);
+                int i = mSharedPreferences.getInt(COUNT, 0);
+                i ++;
+                SharedPreferences.Editor editor = mSharedPreferences.edit();
+                editor.putInt(COUNT, i);
+                editor.commit();
+                show();
+
+            }
+        });
+
+        vButton1.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                SharedPreferences mSharedPreferences = getContext().getSharedPreferences("mSharedPreferences", 0);
+                int i = mSharedPreferences.getInt(COUNT, 0);
+                i --;
+                SharedPreferences.Editor editor = mSharedPreferences.edit();
+                editor.putInt(COUNT, i);
+                editor.commit();
+                show();
+
+            }
+        });
+
     }
 }
