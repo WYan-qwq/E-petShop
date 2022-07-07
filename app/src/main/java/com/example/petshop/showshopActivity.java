@@ -1,0 +1,142 @@
+package com.example.petshop;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import android.content.Context;
+import android.content.Intent;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Message;
+import android.util.Log;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.AdapterView;
+import android.widget.BaseAdapter;
+import android.widget.ListView;
+import android.widget.TextView;
+
+import com.example.petshop.entity.Shops;
+
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+
+import okhttp3.Call;
+import okhttp3.Callback;
+import okhttp3.OkHttpClient;
+import okhttp3.Request;
+import okhttp3.Response;
+
+public class showshopActivity extends AppCompatActivity {
+    private ListView mLv;
+    private Context mContext;
+    private String urlStr = "http://10.22.244.98:8090/petsupplies/page";
+    private List<Shops> shopsList = null;
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_showshop);
+        mLv = findViewById(R.id.shoplist);
+        getJsonData();
+        mContext = this;
+        mLv.setOnItemClickListener(new AdapterView.OnItemClickListener(){
+
+            @Override
+            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+                Intent intent=new Intent(showshopActivity.this, IteminfoActivity.class);
+                startActivity(intent);
+            }
+        });
+    }
+    private void getJsonData(){
+        OkHttpClient mOkHttpClient = new OkHttpClient();
+        final Request request = new Request.Builder().url(urlStr).build();
+        Call call = mOkHttpClient.newCall(request);
+        call.enqueue(new Callback() {
+            @Override
+            public void onFailure(Call call, IOException e) {
+                Log.v("Fail",e.getMessage());
+            }
+
+            @Override
+            public void onResponse(Call call, Response response) throws IOException {
+                String responseStr = response.body().string();
+                List<Shops> shopsEntities = new ArrayList<>();
+                shopsEntities = com.alibaba.fastjson.JSONArray.parseArray(responseStr,Shops.class);
+                Message msg = mHandler.obtainMessage();
+                msg.obj = shopsEntities;
+                mHandler.sendMessage(msg);
+            }
+        });
+    }
+    private Handler mHandler = new Handler(){
+        @Override
+        public void handleMessage(Message msg) {
+            shopsList = (List<Shops>)msg.obj;
+            if(null != shopsList){
+                mLv.setVisibility(View.VISIBLE);
+                MyAdapter adapter = new MyAdapter(mContext,shopsList);
+                mLv.setAdapter(adapter);
+            }
+        }
+    };
+    private class MyAdapter extends BaseAdapter {
+
+        private List<Shops> shopsEntities = new ArrayList<>();
+        private Context context;
+
+        public MyAdapter(Context context,List<Shops> shopsEntities){
+            this.context = context;
+            this.shopsEntities = shopsEntities;
+        }@Override
+        public int getCount() {
+            if(shopsEntities.size() != 0){
+                return shopsEntities.size();
+            }else{
+                return 0;
+            }
+        }
+
+        @Override
+        public Object getItem(int i) {
+            if(shopsEntities.size() != 0){
+                return shopsEntities.get(i);
+            }else{
+                return null;
+            }
+        }
+
+        @Override
+        public long getItemId(int i) {
+            return i;
+        }
+
+        @Override
+        public View getView(int i, View view, ViewGroup viewGroup) {
+            ViewHolder mViewHolder = null;
+            if(null == view){
+                mViewHolder = new ViewHolder();
+                view = LayoutInflater.from(mContext).inflate(R.layout.item,null);
+                mViewHolder.mTvName = (TextView) view.findViewById(R.id.goodsname);
+                mViewHolder.mTvDe = (TextView) view.findViewById(R.id.description);
+                mViewHolder.mTvAm = (TextView)view.findViewById(R.id.amount);
+                view.setTag(mViewHolder);
+            }else{
+                mViewHolder = (showshopActivity.ViewHolder) view.getTag();
+            }
+
+            Shops shops= shopsEntities.get(i);
+            mViewHolder.mTvName.setText(shops.getGoodsname());
+            mViewHolder.mTvDe.setText(String.valueOf(shops.getDescription()));
+            mViewHolder.mTvAm.setText("月销："+String.valueOf(shops.getAmount())+"件");
+            return view;
+        }
+    }
+
+    private class ViewHolder{
+        private TextView mTvName,mTvDe,mTvAm;
+    }
+
+
+}
