@@ -32,7 +32,7 @@ import okhttp3.Response;
 public class petListActivity extends AppCompatActivity {
     private ListView mLv;
     private Context mContext;
-    private String urlStr = "http://192.168.10.27:8090/goods/page";
+    private String urlStr = "http://10.22.244.98:8090/goods/page";
     private List<Goods> goodsList = null;
     private Bundle bundle;
     @Override
@@ -130,9 +130,7 @@ public class petListActivity extends AppCompatActivity {
 
             Goods goods= goodsEntities.get(i);
             mViewHolder.mTvName.setText(goods.getGoodsname());
-            System.out.println("**********"+mViewHolder.mTvName.getText()+"************");
             mViewHolder.mTvDe.setText(String.valueOf(goods.getDescription()));
-            System.out.println("**********"+mViewHolder.mTvDe.getText()+"************");
             mViewHolder.mTvAm.setText("月销："+String.valueOf(goods.getAmount())+"件");
             return view;
         }

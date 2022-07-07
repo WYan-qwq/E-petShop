@@ -31,7 +31,7 @@ import okhttp3.Response;
 public class showshopActivity extends AppCompatActivity {
     private ListView mLv;
     private Context mContext;
-    private String urlStr = "http://192.168.10.27:8090/petsupplies/page";
+    private String urlStr = "http://10.22.244.98:8090/petsupplies/page";
     private List<Shops> shopsList = null;
     @Override
     protected void onCreate(Bundle savedInstanceState) {

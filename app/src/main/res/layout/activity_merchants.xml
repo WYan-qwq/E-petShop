@@ -42,7 +42,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="5dp"
-                android:text="喵喵汪汪宠物店是山城首家集宠物用品销售、宠物美容、宠物寄养、宠物活体销售于一体，兼顾宠物待产养护、宠物乐园的大型宠物养护会馆。"
+                android:text="喵喵汪汪宠物店是本市首家集宠物用品销售、宠物美容、宠物寄养、宠物活体销售于一体，兼顾宠物待产养护、宠物乐园的大型宠物养护会馆。"
                 android:textSize="15sp"
                 android:layout_marginTop="5dp"/>
 
