@@ -49,14 +49,8 @@ public class AdressActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_adress);
-        initList();
 
-        mAdressAdapter = new AdressAdapter(data, this);
-        mRecyclerView=(RecyclerView) findViewById(R.id.recyclerView);
-        LinearLayoutManager manager=new LinearLayoutManager(this);
-        mRecyclerView.setLayoutManager(manager);
-        mRecyclerView.setAdapter(mAdressAdapter);
-
+        //onResume();
     }
 
     public void add(View view){
@@ -65,8 +59,25 @@ public class AdressActivity extends AppCompatActivity {
         startActivity(intent);
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        initList();
+
+        mAdressAdapter = new AdressAdapter(data, this);
+        mRecyclerView=(RecyclerView) findViewById(R.id.recyclerView);
+        LinearLayoutManager manager=new LinearLayoutManager(this);
+        mRecyclerView.setLayoutManager(manager);
+        mRecyclerView.setAdapter(mAdressAdapter);
+    }
+
     private void initList(){
-        FormBody pageForm = new FormBody.Builder().build();
+        SharedPreferences sharedPreferences1 = getSharedPreferences("myConfig", Context.MODE_PRIVATE);
+        String token = sharedPreferences1.getString("token", null);
+        FormBody pageForm = new FormBody.Builder()
+                .add("token", token)
+                .build();
         try{
             OkHttpClient client = new OkHttpClient();
             final Request request = new Request.Builder()
