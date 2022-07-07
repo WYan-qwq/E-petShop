@@ -50,7 +50,7 @@ public class AdressActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_adress);
 
-        //onResume();
+        onResume();
     }
 
     public void add(View view){

@@ -39,7 +39,7 @@ public class LoginActivity extends AppCompatActivity {
         setContentView(R.layout.activity_login);
 
         TextView tv_title = findViewById(R.id.tv_title);
-        tv_title.setText("注册");
+        tv_title.setText("登陆");
         final EditText userName = (EditText)findViewById(R.id.userName);
         final EditText pwd = findViewById(R.id.pwd);
         Button login = (Button)findViewById(R.id.btn_log);
