@@ -4,6 +4,9 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Matrix;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Message;
@@ -13,13 +16,20 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.BaseAdapter;
+import android.widget.ImageView;
 import android.widget.ListView;
+import android.widget.SimpleAdapter;
 import android.widget.TextView;
 
 import com.example.petshop.entity.Goods;
 import com.example.petshop.utils.BaseUrl;
 
+import java.io.BufferedOutputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -32,21 +42,26 @@ import okhttp3.Response;
 public class petListActivity extends AppCompatActivity {
     private ListView mLv;
     private Context mContext;
-    private String urlStr = "http://10.22.244.98:8090/goods/page";
+    BaseUrl baseUrl = new BaseUrl();
+    private String urlStr = baseUrl.getUrl()+"/goods/page";
     private List<Goods> goodsList = null;
     private Bundle bundle;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        getJsonData();
         setContentView(R.layout.activity_pet_list);
         mLv = findViewById(R.id.petlist);
-        getJsonData();
         mContext = this;
         mLv.setOnItemClickListener(new AdapterView.OnItemClickListener(){
 
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
                 Intent intent=new Intent(petListActivity.this, IteminfoActivity.class);
+                intent.putExtra("name",goodsList.get(position).getGoodsname());
+                intent.putExtra("price",goodsList.get(position).getPrice());
+                intent.putExtra("description",goodsList.get(position).getDescription());
+                intent.putExtra("pic",goodsList.get(position).getPic());
                 startActivity(intent);
             }
         });
@@ -123,6 +138,7 @@ public class petListActivity extends AppCompatActivity {
                 mViewHolder.mTvName = (TextView) view.findViewById(R.id.goodsname);
                 mViewHolder.mTvDe = (TextView) view.findViewById(R.id.description);
                 mViewHolder.mTvAm = (TextView)view.findViewById(R.id.amount);
+                mViewHolder.mTvPc = (ImageView)view.findViewById(R.id.iv_item);
                 view.setTag(mViewHolder);
             }else{
                 mViewHolder = (ViewHolder) view.getTag();
@@ -132,12 +148,96 @@ public class petListActivity extends AppCompatActivity {
             mViewHolder.mTvName.setText(goods.getGoodsname());
             mViewHolder.mTvDe.setText(String.valueOf(goods.getDescription()));
             mViewHolder.mTvAm.setText("月销："+String.valueOf(goods.getAmount())+"件");
+            ImageDispose imgedispose = new ImageDispose();
+            BitmapFactory.Options opts = new BitmapFactory.Options();
+            mViewHolder.mTvPc.setImageBitmap(imgedispose.getPicFromBytes(goods.getPic(),opts));
+
             return view;
         }
     }
 
     private class ViewHolder{
         private TextView mTvName,mTvDe,mTvAm;
+        private ImageView mTvPc;
+    }
+
+    //图片相关
+
+    public static class ImageDispose {
+
+        public byte[] readStream(InputStream inStream) throws Exception {
+            byte[] buffer = new byte[1024];
+            int len = -1;
+            ByteArrayOutputStream outStream = new ByteArrayOutputStream();
+            while ((len = inStream.read(buffer)) != -1) {
+                outStream.write(buffer, 0, len);
+            }
+            byte[] data = outStream.toByteArray();
+            outStream.close();
+            inStream.close();
+            return data;
+
+        }
+        public Bitmap getPicFromBytes(byte[] bytes,
+                                             BitmapFactory.Options opts) {
+            if (bytes != null)
+                if (opts != null)
+                    return BitmapFactory.decodeByteArray(bytes, 0, bytes.length,
+                            opts);
+                else
+                    return BitmapFactory.decodeByteArray(bytes, 0, bytes.length);
+            return null;
+        }
+
+        public Bitmap zoomBitmap(Bitmap bitmap, int w, int h){
+            int width = bitmap.getWidth();
+            int height = bitmap.getHeight();
+            Matrix matrix = new Matrix();
+            float scaleWidth = ((float) w / width);
+            float scaleHeight = ((float) h / height);
+            matrix.postScale(scaleWidth, scaleHeight);
+            Bitmap newBmp = Bitmap.createBitmap(bitmap, 0, 0, width, height,
+                    matrix, true);
+            return newBmp;
+        }
+
+        /**
+         * 把Bitmap转Byte
+         * @Author HEH
+         * @EditTime 2010-07-19 上午11:45:56
+         */
+        public byte[] Bitmap2Bytes(Bitmap bm){
+            ByteArrayOutputStream baos = new ByteArrayOutputStream();
+            bm.compress(Bitmap.CompressFormat.PNG, 100, baos);
+            return baos.toByteArray();
+        }
+        /**
+         * 把字节数组保存为一个文件
+         * @Author HEH
+         * @EditTime 2010-07-19 上午11:45:56
+         */
+        public File getFileFromBytes(byte[] b, String outputFile) {
+            BufferedOutputStream stream = null;
+            File file = null;
+            try {
+                file = new File(outputFile);
+                FileOutputStream fstream = new FileOutputStream(file);
+                stream = new BufferedOutputStream(fstream);
+                stream.write(b);
+            } catch (Exception e) {
+                e.printStackTrace();
+            } finally {
+                if (stream != null) {
+                    try {
+                        stream.close();
+                    } catch (IOException e1) {
+                        e1.printStackTrace();
+                    }
+                }
+            }
+            return file;
+        }
+
     }
 
 

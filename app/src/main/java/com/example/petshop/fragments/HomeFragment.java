@@ -73,6 +73,7 @@ public class HomeFragment extends Fragment {
             public void onClick(View v) {
                 Intent intent=new Intent(getActivity(), petListActivity.class);
                 startActivity(intent);
+
             }
         });
         Button button1 = (Button) getActivity().findViewById(R.id.button2);
@@ -85,7 +86,7 @@ public class HomeFragment extends Fragment {
         });
         //GoodsListAdapter = new ArrayAdapter<String>(root,goodsEntities);
         //mLv.setAdapter(GoodsListAdapter);
-
+//
         //ListView listView = (ListView) root.findViewById(R.id.list);
         //listView.setAdapter(adapter);
     }

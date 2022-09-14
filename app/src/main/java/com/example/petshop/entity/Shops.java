@@ -50,4 +50,13 @@ public class Shops {
     private String description;
 
     private Integer amount;
+    public byte[] getGoodspicture() {
+        return goodspicture;
+    }
+
+    public void setGoodspicture(byte[] goodspicture) {
+        this.goodspicture = goodspicture;
+    }
+
+    private byte[] goodspicture;
 }

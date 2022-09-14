@@ -50,4 +50,14 @@ public class Goods {
     private String description;
 
     private Integer amount;
+
+    public byte[] getPic() {
+        return pic;
+    }
+
+    public void setPic(byte[] pic) {
+        this.pic = pic;
+    }
+
+    private byte[] pic;
 }
