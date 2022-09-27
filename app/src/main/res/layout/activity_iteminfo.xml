@@ -34,6 +34,16 @@
             android:layout_marginLeft="10dp"
             android:textSize="25sp" />
 
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/add_discuss"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="right|bottom"
+            android:layout_margin="20dp"
+            android:onClick="add_discuss"
+            android:src="@android:drawable/ic_input_add"
+            tools:ignore="MissingConstraints" />
+
         <TextView
             android:id="@+id/price"
             android:layout_width="wrap_content"

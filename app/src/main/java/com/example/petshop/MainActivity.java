@@ -8,6 +8,7 @@ import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
 
 import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Message;
@@ -61,6 +62,9 @@ public class MainActivity extends AppCompatActivity {
         NavigationUI.setupActionBarWithNavController(this,navController,configuration);
         NavigationUI.setupWithNavController(bottomNavigationView,navController);
         getJsonData();
+        //final Bundle bundle = this.getIntent().getExtras();
+        //final String str = bundle.getString("uid");
+        //System.out.println("22222222"+str+"4444444");
         mContext = this;
     }
     private void getJsonData(){

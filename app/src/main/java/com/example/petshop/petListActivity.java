@@ -31,6 +31,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import okhttp3.Call;
@@ -46,6 +47,7 @@ public class petListActivity extends AppCompatActivity {
     private String urlStr = baseUrl.getUrl()+"/goods/page";
     private List<Goods> goodsList = null;
     private Bundle bundle;
+    private String receive_msg;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -53,6 +55,10 @@ public class petListActivity extends AppCompatActivity {
         setContentView(R.layout.activity_pet_list);
         mLv = findViewById(R.id.petlist);
         mContext = this;
+        //Intent intent1=getIntent();
+        //Bundle bundle=intent1.getExtras();
+        //String name=bundle.getString("uid");
+        //System.out.println("用户是："+name);
         mLv.setOnItemClickListener(new AdapterView.OnItemClickListener(){
 
             @Override
@@ -75,7 +81,6 @@ public class petListActivity extends AppCompatActivity {
             public void onFailure(Call call, IOException e) {
                 Log.v("Fail",e.getMessage());
             }
-
             @Override
             public void onResponse(Call call, Response response) throws IOException {
                 String responseStr = response.body().string();
@@ -94,6 +99,7 @@ public class petListActivity extends AppCompatActivity {
             if(null != goodsList){
                 mLv.setVisibility(View.VISIBLE);
                 MyAdapter adapter = new MyAdapter(mContext,goodsList);
+                Collections.sort(goodsList,new Sort());
                 mLv.setAdapter(adapter);
             }
         }
@@ -155,6 +161,7 @@ public class petListActivity extends AppCompatActivity {
             return view;
         }
     }
+
 
     private class ViewHolder{
         private TextView mTvName,mTvDe,mTvAm;

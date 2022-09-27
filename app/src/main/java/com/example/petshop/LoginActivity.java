@@ -20,6 +20,7 @@ import android.widget.Toast;
 import com.example.petshop.utils.BaseUrl;
 import com.example.petshop.utils.Result;
 import com.example.petshop.utils.StringToResult;
+import com.example.petshop.utils.save;
 
 import java.io.IOException;
 
@@ -65,7 +66,7 @@ public class LoginActivity extends AppCompatActivity {
         login.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                String username = userName.getText().toString();
+                final String username = userName.getText().toString();
                 String password = pwd.getText().toString();
                 FormBody userForm = new FormBody.Builder()
                         .add("username", username+"")
@@ -109,7 +110,10 @@ public class LoginActivity extends AppCompatActivity {
                                 }
                                 handler.sendEmptyMessage(0);
                                 Intent intent = new Intent(LoginActivity.this, MainActivity.class);
+                                //intent.putExtra("uid", username);
+                                save.saveUserInfo(LoginActivity.this,username);
                                 startActivity(intent);
+
                             }
                             else if (result.getMessage().equals("密码不正确")){
                                 handler.sendEmptyMessage(1);

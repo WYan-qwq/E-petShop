@@ -66,12 +66,15 @@ public class HomeFragment extends Fragment {
         super.onActivityCreated(savedInstanceState);
         mViewModel = ViewModelProviders.of(this).get(HomeViewModel.class);
         // TODO: Use the ViewModel
-
+        //final Bundle bundle = getActivity().getIntent().getExtras();
+        //final String str = bundle.getString("uid");
+        //System.out.println("22222222"+str+"4444444");
         Button button = (Button) getActivity().findViewById(R.id.button_pet);
         button.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 Intent intent=new Intent(getActivity(), petListActivity.class);
+               // bundle.putString("uid",str);
                 startActivity(intent);
 
             }

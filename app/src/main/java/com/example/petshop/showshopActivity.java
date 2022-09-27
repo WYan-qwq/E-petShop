@@ -30,6 +30,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import okhttp3.Call;
@@ -92,6 +93,7 @@ public class showshopActivity extends AppCompatActivity {
             if(null != shopsList){
                 mLv.setVisibility(View.VISIBLE);
                 MyAdapter adapter = new MyAdapter(mContext,shopsList);
+                Collections.sort(shopsList,new Sort1());
                 mLv.setAdapter(adapter);
             }
         }
