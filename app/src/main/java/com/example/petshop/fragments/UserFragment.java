@@ -19,6 +19,7 @@ import android.widget.TextView;
 import com.example.petshop.AddAdressAcivity;
 import com.example.petshop.AdressActivity;
 import com.example.petshop.MainActivity;
+import com.example.petshop.OrderPayActivity;
 import com.example.petshop.R;
 
 public class UserFragment extends Fragment {
@@ -26,6 +27,7 @@ public class UserFragment extends Fragment {
     private UserViewModel mViewModel;
     private View root;
     private TextView address;
+    private TextView orderPay;
 
     public static UserFragment newInstance() {
         return new UserFragment();
@@ -39,6 +41,7 @@ public class UserFragment extends Fragment {
         }
 
         address = root.findViewById(R.id.add_adress);
+        orderPay = root.findViewById(R.id.paying);
         return root;
 
     }
@@ -60,6 +63,14 @@ public class UserFragment extends Fragment {
                     Log.i("ERRR", e + "");
                 }
 
+            }
+        });
+        orderPay.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent();
+                intent.setClass(getActivity(), OrderPayActivity.class);
+                startActivity(intent);
             }
         });
 

@@ -54,7 +54,7 @@
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
             android:layout_marginRight="12dp"
-            android:src="@drawable/ic_check" />
+             />
 
         <TextView
             android:id="@+id/tv_checked_all"
@@ -62,7 +62,7 @@
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
             android:layout_toRightOf="@+id/iv_checked_all"
-            android:text="全选"
+            android:text=""
             android:textSize="16sp" />
 
         <TextView
@@ -70,7 +70,7 @@
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
             android:layout_toLeftOf="@+id/tv_total"
-            android:text="合计:"
+            android:text=""
             android:textColor="#000"
             android:textSize="18sp" />
 
@@ -81,7 +81,7 @@
             android:layout_centerVertical="true"
             android:layout_marginRight="8dp"
             android:layout_toLeftOf="@+id/tv_settlement"
-            android:text="￥0"
+            android:text=""
             android:textColor="#DF3B0D"
             android:textSize="14sp" />
 
